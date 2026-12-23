@@ -1,0 +1,17 @@
+diff --git a/src/components/bluepad32/bt/uni_bt_bredr.c b/src/components/bluepad32/bt/uni_bt_bredr.c
+index a2c1262..ccf9998 100644
+--- a/src/components/bluepad32/bt/uni_bt_bredr.c
++++ b/src/components/bluepad32/bt/uni_bt_bredr.c
+@@ -705,6 +705,12 @@ void uni_bt_bredr_on_hci_pin_code_request(uint16_t channel, const uint8_t* packe
+     if (is_mouse_or_keyboard) {
+         // For mouse/keyboard, use "0000" as pins, which seems to be the expected one.
+         // "1234" could also be a valid pin.
++        // Human PIN entry must not race the generic 20-second discovery timeout.
++        // Keep the existing timeout handler, but allow two minutes from this prompt.
++        btstack_run_loop_remove_timer(&d->connection_timer);
++        btstack_run_loop_set_timer(&d->connection_timer, 120000);
++        btstack_run_loop_add_timer(&d->connection_timer);
++        logi("KEYBOARD PAIRING: type 0000 then Enter on the keyboard (120 seconds)\n");
+         logi("Using PIN code: '0000'\n");
+         gap_pin_code_response_binary(event_addr, (uint8_t*)"0000", 4);
+     } else {

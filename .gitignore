@@ -1,0 +1,15 @@
+# Build trees and outputs
+build/
+build-*/
+*.log
+__pycache__/
+*.pyc
+
+# Third-party checkouts fetched by scripts/setup-deps.sh, pinned by commit
+third_party/
+
+# Never in the repo
+_private/
+*.secret
+tests/_gen/
+.handover/
