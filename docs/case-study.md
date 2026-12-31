@@ -17,6 +17,10 @@ Bluetooth host (BTstack, Bluepad32). The Core talks to it over USART2 with hardw
 control. On the Core, a pure-MicroPython module gives the usual `socket` and `network` modules,
 frozen into the firmware: `import socket` on the Core means "the Pico W's sockets".
 
+The method is that of [Copper and Code](https://copper-and-code.github.io/copper-and-code/#evaluate):
+one embedded engineer plans, reviews and tests on real hardware, and AI agents write most of the
+code.
+
 Before any code: a written plan in phases, each closed by a **gate** of measurable checks, and
 a few design rules (R1 to R5, in [gates.md](gates.md)). The protocol was specified in
 [link.md](link.md) before it was implemented, and names no chip (R5): what a companion cannot do is a missing capability, not another protocol.
